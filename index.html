@@ -266,7 +266,7 @@ footer{background:var(--dark);color:rgba(255,255,255,.6);padding:44px 0 24px;mar
     </section>
 
     <section data-s="2" hidden>
-      <button class="back" id="chg" type="button">‹ <span id="sel-name"></span></button>
+      <div class="selbar" style="margin-bottom:14px"><span id="sel-name"></span><button type="button" id="chg">‹ Change</button></div>
       <div class="fg"><label for="f-region">Region</label>
         <select id="f-region"><option value="">Choose region</option><option>Greater Accra</option><option>Ashanti</option><option>Western</option><option>Western North</option><option>Central</option><option>Eastern</option><option>Volta</option><option>Oti</option><option>Northern</option><option>Savannah</option><option>North East</option><option>Upper East</option><option>Upper West</option><option>Bono</option><option>Bono East</option><option>Ahafo</option></select>
         <div class="note" id="reg-note"></div>
@@ -507,9 +507,10 @@ function setRegion(sid,nid,inst){const f=D.fixed[inst],s=$(sid);
 const RS={inst:'',r:0,q:0,s:0};let step=1,sent=false,cdT=null,otpToks=[],busy=false;
 const ver=()=>{const t=SS.g('gt');if(!t)return '';const[p,e]=t.split('|');return +e>Date.now()?p:''};
 const needCode=()=>D.otp&&!ver();
-function go(n){step=n;document.querySelectorAll('#rate-card [data-s]').forEach(s=>s.hidden=+s.dataset.s!==n);
+function go(n,np){step=n;if(!np&&n>1&&n<4&&!(history.state&&history.state.s===n))history.pushState({s:n},'');document.querySelectorAll('#rate-card [data-s]').forEach(s=>s.hidden=+s.dataset.s!==n);
  document.querySelectorAll('#rate-dots i').forEach((d,i)=>d.classList.toggle('on',i<n));$('rate-dots').hidden=n>3;
  const c=$('rate-card').getBoundingClientRect();if(c.top<0)scrollTo({top:scrollY+c.top-72,behavior:'smooth'})}
+addEventListener('popstate',e=>{const t=e.state&&e.state.s;go(t&&t>1&&t<4&&RS.inst?t:1,true)});
 const STAR=[['r','Treatment','Speed, courtesy'],['q','Service','Accuracy, waiting time'],['s','Overall','']];
 $('stars').innerHTML=STAR.map(([k,l,h])=>'<div class="srow"><div><b>'+l+'</b>'+(h?'<small>'+h+'</small>':'')+'</div><div class="stars" data-k="'+k+'">'+[1,2,3,4,5].map(v=>'<button type="button" data-v="'+v+'" aria-label="'+l+': '+v+' of 5">★</button>').join('')+'</div></div>').join('');
 $('stars').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const row=b.parentElement,k=row.dataset.k;RS[k]=+b.dataset.v;row.querySelectorAll('button').forEach(x=>x.classList.toggle('on',+x.dataset.v<=RS[k]));$('e2').textContent=''});
