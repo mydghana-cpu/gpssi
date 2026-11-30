@@ -202,6 +202,23 @@ footer{background:var(--dark);color:rgba(255,255,255,.6);padding:44px 0 24px;mar
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '1833170141061296');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=1833170141061296&ev=PageView&noscript=1"
+/></noscript>
+<!-- End Meta Pixel Code -->
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -358,7 +375,7 @@ footer{background:var(--dark);color:rgba(255,255,255,.6);padding:44px 0 24px;mar
 <h2>Limits we state openly</h2>
 <p>Live ratings are voluntary citizen feedback, not a random sample. Our national report will combine them with structured field surveys and publish sample sizes. Institutions receive their results before publication and may correct factual errors.</p>
 <h2>Privacy</h2>
-<p>Your mobile number is used to send your verification code and to prevent duplicate ratings. It is passed to our SMS provider to deliver messages, and with ratings we store only a one-way code, so we cannot read it back. If you tick the box to receive messages, we also keep your number, encrypted, in a separate list that is never shown with ratings and never shared or sold, so we can thank you and occasionally remind you to rate more. You can stop messages any time at /stop. Ratings are never linked to your name. Complaint contact details are optional and used only for follow-up. We handle data under Ghana's Data Protection Act, 2012 (Act 843). Questions: <a href="mailto:info@gpssi.org">info@gpssi.org</a>.</p>
+<p>Your mobile number is used to send your verification code and to prevent duplicate ratings. It is passed to our SMS provider to deliver messages, and with ratings we store only a one-way code, so we cannot read it back. If you tick the box to receive messages, we also keep your number, encrypted, in a separate list that is never shown with ratings and never shared or sold, so we can thank you and occasionally remind you to rate more. You can stop messages any time at /stop. Ratings are never linked to your name. Complaint contact details are optional and used only for follow-up. We use the Meta Pixel to measure how our ads perform; it records page visits and that a rating or complaint was completed, and we do not send it your phone number, ratings or what you write. We handle data under Ghana's Data Protection Act, 2012 (Act 843). Questions: <a href="mailto:info@gpssi.org">info@gpssi.org</a>.</p>
 </div></section>
 </div>
 
@@ -541,7 +558,7 @@ async function submit(){if(busy)return;busy=true;const on=step===2?$('go2'):$('g
  done()}
 function done(){RS.inst='';RS.r=RS.q=RS.s=0;document.querySelectorAll('#stars button').forEach(x=>x.classList.remove('on'));
  ['f-loc','f-feedback','f-code'].forEach(i=>$(i).value='');$('fb-det').open=false;$('loc-wrap').hidden=true;sent=false;otpToks=[];clearInterval(cdT);
- $('okmsg').hidden=!ver();PK.reset();refresh2();refresh3();go(4);load()}
+ $('okmsg').hidden=!ver();PK.reset();refresh2();refresh3();go(4);load();try{if(window.fbq)fbq('track','Lead')}catch(e){}}
 $('again').onclick=()=>go(1);
 $('wa').href='https://wa.me/?text='+encodeURIComponent('I just rated a public service on GPSSI. Used one lately? Rate it in 30 seconds: '+location.origin+'/');
 
@@ -555,7 +572,7 @@ $('prio').addEventListener('click',e=>{const b=e.target.closest('button');if(b)s
 $('cp-date').valueAsDate=new Date();
 async function submitComplaint(){if(!CP.inst){notify('Choose the institution first.','err');return}const btn=$('cp-btn');btn.disabled=true;
  const d=await post('/api/complaint',{institution:CP.inst,location:$('cp-loc').value,region:$('cp-region').value,description:$('cp-desc').value,contact:$('cp-contact').value,date:$('cp-date').value,priority:prio});btn.disabled=false;
- if(!d.ok){notify(d.error||'Something went wrong.','err');return}$('cp-form').hidden=true;$('cp-done').hidden=false;$('cp-ref').textContent='Reference GPSSI-'+d.id;load()}
+ if(!d.ok){notify(d.error||'Something went wrong.','err');return}try{if(window.fbq)fbq('trackCustom','ComplaintFiled')}catch(e){}$('cp-form').hidden=true;$('cp-done').hidden=false;$('cp-ref').textContent='Reference GPSSI-'+d.id;load()}
 
 /* contact */
 async function sendContactMsg(){const d=await post('/api/contact',{name:$('c-name').value,email:$('c-email').value,reason:$('c-reason').value,organisation:$('c-org').value,message:$('c-msg').value});
