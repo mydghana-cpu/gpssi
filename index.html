@@ -26,7 +26,8 @@
 <meta name="twitter:image" content="https://gpssi.org/og-image.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@400;500;700&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@400;500;700&display=swap"></noscript>
 <style>
 :root{--green:#017E37;--green-dark:#014D22;--green-light:#E5F3EA;--gold:#FAC401;--red:#EB0412;--dark:#141414;--text:#2C3440;--muted:#6B7280;--border:#E3E0DA;--off:#F4F2EE;--bg:#FBFBF9;--shadow:0 1px 2px rgba(16,24,40,.05),0 8px 24px rgba(16,24,40,.08)}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -201,6 +202,8 @@ footer{background:var(--dark);color:rgba(255,255,255,.6);padding:44px 0 24px;mar
 .sec{padding:32px 0}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media(max-width:700px){#home-rankings{min-height:112px}}
+.tile.sk{background:var(--off);border-color:var(--off);pointer-events:none}.tile.sk span{display:block;width:55%;height:12px;border-radius:6px;background:rgba(0,0,0,.07)}
 </style>
 <!-- Meta Pixel Code -->
 <script>
@@ -220,7 +223,7 @@ src="https://www.facebook.com/tr?id=1833170141061296&ev=PageView&noscript=1"
 /></noscript>
 <!-- End Meta Pixel Code -->
 </head>
-<body>
+<body class="pilot">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <symbol id="gpssi-logo" viewBox="0 0 48 52"><rect x="4" y="30" width="11" height="14" rx="3" fill="#EB0412"/><rect x="18.5" y="22" width="11" height="22" rx="3" fill="#FAC401"/><rect x="33" y="14" width="11" height="30" rx="3" fill="#017E37"/><polygon points="38.50,1.40 39.91,5.26 44.02,5.41 40.78,7.94 41.91,11.89 38.50,9.60 35.09,11.89 36.22,7.94 32.98,5.41 37.09,5.26" fill="#1A1A1A"/><rect x="2" y="46.5" width="44" height="3" rx="1.5" fill="#1A1A1A"/></symbol>
 <symbol id="i-phone" viewBox="0 0 24 24"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384"/></symbol>
@@ -279,7 +282,7 @@ src="https://www.facebook.com/tr?id=1833170141061296&ev=PageView&noscript=1"
 
     <section data-s="1">
       <h2>What did you use?</h2>
-      <div id="pk-rate"></div>
+      <div id="pk-rate" aria-busy="true"><input class="srch" type="search" placeholder="Search: ECG, DVLA, Korle Bu…" disabled aria-label="Search institutions"><div class="pk-body"><div class="tiles"><div class="tile sk"><span></span></div><div class="tile sk"><span></span></div><div class="tile sk"><span></span></div><div class="tile sk"><span></span></div><div class="tile sk"><span></span></div><div class="tile sk"><span></span></div><div class="tile sk"><span></span></div><div class="tile sk"><span></span></div><div class="tile sk"><span></span></div><div class="tile sk"><span></span></div></div></div></div>
     </section>
 
     <section data-s="2" hidden>
@@ -521,6 +524,7 @@ function setRegion(sid,nid,inst){const f=D.fixed[inst],s=$(sid);
 ['f-region','cp-region'].forEach(id=>$(id).addEventListener('change',()=>{if(!$(id).disabled)LS.s('gr',$(id).value)}));
 
 /* rating flow: 1 pick, 2 rate, 3 verify, 4 thanks */
+const track=n=>{try{if(window.fbq)fbq('trackCustom',n)}catch(e){}};
 const RS={inst:'',r:0,q:0,s:0};let step=1,sent=false,cdT=null,otpToks=[],busy=false;
 const ver=()=>{const t=SS.g('gt');if(!t)return '';const[p,e]=t.split('|');return +e>Date.now()?p:''};
 const needCode=()=>D.otp&&!ver();
@@ -531,10 +535,10 @@ addEventListener('popstate',e=>{const t=e.state&&e.state.s;go(t&&t>1&&t<4&&RS.in
 const STAR=[['r','Treatment','Speed, courtesy'],['q','Service','Accuracy, waiting time'],['s','Overall','']];
 $('stars').innerHTML=STAR.map(([k,l,h])=>'<div class="srow"><div><b>'+l+'</b>'+(h?'<small>'+h+'</small>':'')+'</div><div class="stars" data-k="'+k+'">'+[1,2,3,4,5].map(v=>'<button type="button" data-v="'+v+'" aria-label="'+l+': '+v+' of 5">★</button>').join('')+'</div></div>').join('');
 $('stars').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const row=b.parentElement,k=row.dataset.k;RS[k]=+b.dataset.v;row.querySelectorAll('button').forEach(x=>x.classList.toggle('on',+x.dataset.v<=RS[k]));$('e2').textContent=''});
-function pick(n){RS.inst=n;$('sel-name').textContent=n;setRegion('f-region','reg-note',n);const g=GEN.has(n);$('loc-wrap').hidden=!g;if(!g)$('f-loc').value='';$('e2').textContent='';refresh2();go(2)}
+function pick(n){RS.inst=n;$('sel-name').textContent=n;setRegion('f-region','reg-note',n);const g=GEN.has(n);$('loc-wrap').hidden=!g;if(!g)$('f-loc').value='';$('e2').textContent='';refresh2();go(2);track('InstitutionPicked')}
 function refresh2(){$('go2').textContent=ver()?'Submit rating':'Next'}
 $('chg').onclick=()=>go(1);$('back3').onclick=()=>go(2);
-$('go2').onclick=()=>{const e=$('e2');if(!$('f-region').value){e.textContent='Choose the region.';return}if(!RS.r||!RS.q||!RS.s){e.textContent='Tap stars for all three.';return}e.textContent='';if(ver())submit();else go(3)};
+$('go2').onclick=()=>{const e=$('e2');if(!$('f-region').value){e.textContent='Choose the region.';return}if(!RS.r||!RS.q||!RS.s){e.textContent='Tap stars for all three.';return}e.textContent='';track('StarsCompleted');if(ver())submit();else go(3)};
 function refresh3(){const b=$('go3'),need=needCode();$('code-wrap').hidden=!(need&&sent);
  if(!need){b.textContent='Submit rating';b.disabled=busy;return}
  if(!sent){b.textContent='Send code';b.disabled=busy;return}
@@ -543,8 +547,8 @@ function startCd(n){const r=$('resend');clearInterval(cdT);r.disabled=true;const
 async function sendCode(){const p=$('f-phone').value.trim(),e=$('e3');if(p.replace(/\D/g,'').length<9){e.textContent='Enter your mobile number.';return}
  e.textContent='';busy=true;$('go3').textContent='Sending…';$('go3').disabled=true;$('resend').disabled=true;
  const d=await post('/api/otp/send',{phone:p});busy=false;
- if(!d.ok){e.textContent=d.error||'Could not send the code.';if(sent)startCd(10);refresh3();return}
- if(d.otp)otpToks=[d.otp,...otpToks].slice(0,3);sent=true;$('code-wrap').hidden=false;startCd(25);refresh3();$('f-code').focus()}
+ if(!d.ok){track('CodeSendFailed');e.textContent=d.error||'Could not send the code.';if(sent)startCd(10);refresh3();return}
+ if(d.otp)otpToks=[d.otp,...otpToks].slice(0,3);sent=true;track('CodeRequested');$('code-wrap').hidden=false;startCd(25);refresh3();$('f-code').focus()}
 $('resend').onclick=sendCode;
 $('go3').onclick=()=>{if(needCode()&&!sent)sendCode();else submit()};
 $('f-phone').addEventListener('input',()=>{$('e3').textContent='';if(sent){otpToks=[];sent=false;clearInterval(cdT);$('f-code').value=''}refresh3()});
@@ -553,8 +557,8 @@ async function submit(){if(busy)return;busy=true;const on=step===2?$('go2'):$('g
  const ph=ver()||$('f-phone').value,hadCode=!!$('f-code').value.trim();
  const d=await post('/api/rate',{institution:RS.inst,location:$('f-loc').value,region:$('f-region').value,r:RS.r,q:RS.q,s:RS.s,phone:ph,code:$('f-code').value,otp:otpToks.join(','),token:SS.g('gt'),feedback:$('f-feedback').value,consent:$('f-consent').checked,hp:$('f-hp').value});
  busy=false;if(d.token)SS.s('gt',d.token);
- if(d.needCode){SS.d('gt');sent=hadCode;if(!$('f-phone').value)$('f-phone').value=ph;$('f-code').value='';go(3);refresh2();refresh3();$('e3').textContent=d.error||'Enter the code we sent.';return}
- if(!d.ok){refresh2();refresh3();(step===2?$('e2'):$('e3')).textContent=d.error||'Something went wrong.';return}
+ if(d.needCode){if(hadCode)track('CodeRejected');SS.d('gt');sent=hadCode;if(!$('f-phone').value)$('f-phone').value=ph;$('f-code').value='';go(3);refresh2();refresh3();$('e3').textContent=d.error||'Enter the code we sent.';return}
+ if(!d.ok){track('RatingRejected');refresh2();refresh3();(step===2?$('e2'):$('e3')).textContent=d.error||'Something went wrong.';return}
  done()}
 function done(){RS.inst='';RS.r=RS.q=RS.s=0;document.querySelectorAll('#stars button').forEach(x=>x.classList.remove('on'));
  ['f-loc','f-feedback','f-code'].forEach(i=>$(i).value='');$('fb-det').open=false;$('loc-wrap').hidden=true;sent=false;otpToks=[];clearInterval(cdT);
