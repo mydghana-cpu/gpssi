@@ -29,7 +29,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@400;500;700&display=swap" media="print" onload="this.media='all'">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@400;500;700&display=swap"></noscript>
 <style>
-:root{--green:#017E37;--green-dark:#014D22;--green-light:#E5F3EA;--gold:#FAC401;--red:#EB0412;--dark:#141414;--text:#2C3440;--muted:#6B7280;--border:#E3E0DA;--off:#F4F2EE;--bg:#FBFBF9;--shadow:0 1px 2px rgba(16,24,40,.05),0 8px 24px rgba(16,24,40,.08)}
+:root{--green:#017E37;--green-dark:#014D22;--green-light:#E5F3EA;--gold:#FAC401;--red:#EB0412;--dark:#141414;--text:#2C3440;--muted:#636A77;--border:#E3E0DA;--off:#F4F2EE;--bg:#FBFBF9;--shadow:0 1px 2px rgba(16,24,40,.05),0 8px 24px rgba(16,24,40,.08)}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;scroll-padding-top:76px}
 body{font:16px/1.55 'DM Sans',system-ui,sans-serif;background:var(--bg);color:var(--text);-webkit-font-smoothing:antialiased;overflow-x:hidden}
@@ -128,7 +128,7 @@ details.fb summary::-webkit-details-marker{display:none}details.fb[open] summary
 .sr-t{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .hot{background:var(--green);color:#fff;text-align:center;padding:20px;border-radius:16px}
 .hot a{display:block;font-family:'Playfair Display',serif;font-size:26px;font-weight:900;color:var(--gold);text-decoration:none;letter-spacing:1px}
-.hot small{font-size:11px;text-transform:uppercase;letter-spacing:1.5px;opacity:.75}
+.hot small{font-size:11px;text-transform:uppercase;letter-spacing:1.5px;opacity:.95}
 .two{display:grid;grid-template-columns:1.4fr 1fr;gap:20px;align-items:start}
 /* page headers */
 .ph{background:linear-gradient(160deg,var(--green-dark),var(--green));padding:36px 0 30px}
@@ -272,6 +272,7 @@ src="https://www.facebook.com/tr?id=1833170141061296&ev=PageView&noscript=1"
   <div class="nav-r"><button class="cta" onclick="goTo('rate')">Rate now</button><button class="burger" onclick="$('links').classList.toggle('open')" aria-label="Menu"><svg class="ic"><use href="#i-menu"/></svg></button></div>
 </nav>
 
+<main id="main">
 <!-- HOME -->
 <div class="page active" id="page-home">
 <section class="hero"><div class="wrap">
@@ -453,7 +454,7 @@ src="https://www.facebook.com/tr?id=1833170141061296&ev=PageView&noscript=1"
         <div class="fg"><label for="cp-date">Date</label><input type="date" id="cp-date"></div>
       </div>
       <div class="fg"><label>Priority</label><div class="prio" id="prio">
-        <button type="button" data-p="Low" style="color:#16A34A">Low</button><button type="button" data-p="Normal" style="color:#2563EB">Normal</button><button type="button" data-p="High" style="color:#D97706">High</button><button type="button" data-p="Urgent" style="color:#DC2626">Urgent</button></div></div>
+        <button type="button" data-p="Low" style="color:#15803D">Low</button><button type="button" data-p="Normal" style="color:#2563EB">Normal</button><button type="button" data-p="High" style="color:#B45309">High</button><button type="button" data-p="Urgent" style="color:#DC2626">Urgent</button></div></div>
       <div class="fg"><label for="cp-desc">What happened? *</label><textarea id="cp-desc" placeholder="What did you need, what went wrong, what response did you get?"></textarea></div>
       <div class="fg"><label for="cp-contact">Contact (optional)</label><input id="cp-contact" placeholder="Phone or email, only for urgent follow-up"></div>
       <button class="csub" id="cp-btn" onclick="submitComplaint()">Submit complaint</button>
@@ -473,6 +474,7 @@ src="https://www.facebook.com/tr?id=1833170141061296&ev=PageView&noscript=1"
 </div></section>
 </div>
 
+</main>
 <footer><div class="wrap">
   <div class="fgrid">
     <div><h3>GPSSI — <span>Ghana</span></h3><p>Ghana Public Service Satisfaction Index. An initiative of the Movement for Youth Development (MYD Ghana), a programme of Betterway Group LBG, a company limited by guarantee registered in Ghana and based in Accra. Youth-led and non-partisan.</p><img src="/myd-logo.png" alt="MYD Ghana" onerror="this.remove()"></div>
@@ -570,7 +572,7 @@ $('wa').href='https://wa.me/?text='+encodeURIComponent('I just rated a public se
 let prio='Normal';const CP={inst:''};
 function cpPick(n){CP.inst=n;$('cp-sel-name').textContent=n;$('cp-sel').hidden=false;$('pk-cp').hidden=true;setRegion('cp-region','cp-reg-note',n);const g=GEN.has(n);$('cp-loc-wrap').hidden=!g;if(!g)$('cp-loc').value=''}
 $('cp-chg').onclick=()=>{CP.inst='';$('cp-sel').hidden=true;$('pk-cp').hidden=false;$('cp-loc-wrap').hidden=true;setRegion('cp-region','cp-reg-note','')};
-const PC={Low:'#16A34A',Normal:'#2563EB',High:'#D97706',Urgent:'#DC2626'};
+const PC={Low:'#15803D',Normal:'#2563EB',High:'#B45309',Urgent:'#DC2626'};
 function setPrio(v){prio=v;document.querySelectorAll('#prio button').forEach(b=>{const on=b.dataset.p===v;b.classList.toggle('sel',on);b.style.background=on?PC[v]:'#fff';b.style.borderColor=on?PC[v]:''})}
 $('prio').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setPrio(b.dataset.p)});setPrio('Normal');
 $('cp-date').valueAsDate=new Date();
@@ -584,7 +586,7 @@ async function sendContactMsg(){const d=await post('/api/contact',{name:$('c-nam
 function contactFor(r){goTo('contact');$('c-reason').value=r;setTimeout(()=>$('c-name').focus(),150)}
 
 /* live stats + rankings */
-const TC={Gold:'#006B3C',Silver:'#4B9CD3',Bronze:'#CD6C2A',Red:'#E63946',Critical:'#7C3AED'};let LAST=null;const SHOW_MIN=100;
+const TC={Gold:'#006B3C',Silver:'#2B79AE',Bronze:'#B9581B',Red:'#D42A39',Critical:'#7C3AED'};let LAST=null;const SHOW_MIN=100;
 const lbRow=(x,i)=>'<div class="lb-row"><span class="lb-rk">'+(i+1)+'</span><div class="lb-main"><div class="lb-name">'+esc(x.name)+'</div><div class="lb-meta">'+esc(SH(CAT[x.name]||''))+' · '+x.n+' ratings'+(GEN.has(x.name)?' · all locations combined':'')+'</div><div class="lb-bar"><i style="width:'+x.score+'%;background:'+TC[x.tier]+'"></i></div><div class="lb-sub">Responsiveness '+x.r+' · Service '+x.q+' · Satisfaction '+x.s+'</div></div><div class="lb-score"><b>'+x.score+'</b><span class="tp tier-'+x.tier+'">'+x.tier+'</span></div></div>';
 function renderRank(){if(!LAST)return;const{rk,co,min}=LAST,sel=$('rk-cat'),cats=[...new Set(rk.map(x=>CAT[x.name]).filter(Boolean))];
  const v=sel.value;sel.innerHTML='<option value="">All categories</option>'+cats.map(c=>'<option value="'+esc(c)+'">'+esc(SH(c))+'</option>').join('');sel.value=cats.includes(v)?v:'';sel.hidden=cats.length<2;
