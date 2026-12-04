@@ -203,6 +203,7 @@ footer{background:var(--dark);color:rgba(255,255,255,.6);padding:44px 0 24px;mar
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 @media(max-width:700px){#home-rankings{min-height:112px}}
+.pk-quick{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 14px}.pk-quick .pk-row{width:auto;min-height:46px;justify-content:center;text-align:center;border:1.5px solid var(--green);border-radius:12px;font-weight:700;font-size:14px;color:var(--green)}.pk-quick .pk-row.sk{background:var(--off);border-color:var(--off);pointer-events:none}
 .tile.sk{background:var(--off);border-color:var(--off);pointer-events:none}.tile.sk span{display:block;width:55%;height:12px;border-radius:6px;background:rgba(0,0,0,.07)}
 </style>
 <!-- Meta Pixel Code -->
@@ -283,7 +284,7 @@ src="https://www.facebook.com/tr?id=1833170141061296&ev=PageView&noscript=1"
 
     <section data-s="1">
       <h2>What did you use?</h2>
-      <div id="pk-rate" aria-busy="true"><input class="srch" type="search" placeholder="Search: ECG, DVLA, Korle Bu…" disabled aria-label="Search institutions"><div class="pk-body"><div class="tiles"><div class="tile sk"><span></span></div><div class="tile sk"><span></span></div><div class="tile sk"><span></span></div><div class="tile sk"><span></span></div><div class="tile sk"><span></span></div><div class="tile sk"><span></span></div><div class="tile sk"><span></span></div><div class="tile sk"><span></span></div><div class="tile sk"><span></span></div><div class="tile sk"><span></span></div></div></div></div>
+      <div id="pk-rate" aria-busy="true"><input class="srch" type="search" placeholder="Search: ECG, DVLA, Korle Bu…" disabled aria-label="Search institutions"><div class="pk-body"><div class="pk-h">Popular</div><div class="pk-quick"><div class="pk-row sk"></div><div class="pk-row sk"></div><div class="pk-row sk"></div><div class="pk-row sk"></div><div class="pk-row sk"></div><div class="pk-row sk"></div></div><div class="pk-h">Browse by category</div><div class="tiles"><div class="tile sk"><span></span></div><div class="tile sk"><span></span></div><div class="tile sk"><span></span></div><div class="tile sk"><span></span></div><div class="tile sk"><span></span></div><div class="tile sk"><span></span></div><div class="tile sk"><span></span></div><div class="tile sk"><span></span></div><div class="tile sk"><span></span></div><div class="tile sk"><span></span></div></div></div></div>
     </section>
 
     <section data-s="2" hidden>
@@ -487,11 +488,11 @@ src="https://www.facebook.com/tr?id=1833170141061296&ev=PageView&noscript=1"
 <div id="toasts"></div>
 <script>
 const $=id=>document.getElementById(id),esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const LS={g(k){try{return localStorage.getItem(k)||''}catch{return ''}},s(k,v){try{localStorage.setItem(k,v)}catch{}}};
-const SS={g(k){try{return sessionStorage.getItem(k)||''}catch{return ''}},s(k,v){try{sessionStorage.setItem(k,v)}catch{}},d(k){try{sessionStorage.removeItem(k)}catch{}}};
+const LS={g(k){try{return localStorage.getItem(k)||''}catch(_x){return ''}},s(k,v){try{localStorage.setItem(k,v)}catch(_x){}}};
+const SS={g(k){try{return sessionStorage.getItem(k)||''}catch(_x){return ''}},s(k,v){try{sessionStorage.setItem(k,v)}catch(_x){}},d(k){try{sessionStorage.removeItem(k)}catch(_x){}}};
 function notify(m,t){const b=$('toasts'),e=document.createElement('div');e.className='toast '+(t||'ok');e.setAttribute('role','status');e.innerHTML='<span></span><button aria-label="Close">×</button>';e.firstChild.textContent=m;e.lastChild.onclick=()=>e.remove();b.appendChild(e);setTimeout(()=>e.remove(),t==='err'?7000:4500)}
 window.alert=m=>notify(String(m));
-async function post(u,b){try{const r=await fetch(u,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)});return await r.json()}catch{return{error:'Could not connect. Please try again.'}}}
+async function post(u,b){try{const r=await fetch(u,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)});return await r.json()}catch(_x){return{error:'Could not connect. Please try again.'}}}
 
 /* navigation */
 function goTo(p){$('links').classList.remove('open');if(p==='rate'){goTo('home');setTimeout(()=>$('rate-card').scrollIntoView({behavior:'smooth',block:'start'}),80);return}
@@ -504,9 +505,10 @@ let D={categories:{},fixed:{},generic:[],otp:false,min:30},GEN=new Set(),CAT={},
 const SHORT={'Health & Medical':'Health','Identity, Immigration, Registration & Elections':'ID, Passport & Registration','Education, Training & Scholarships':'Education','Water, Electricity & Energy':'Water & Power','Transport, Roads & Aviation':'Transport','Police, Justice & Emergency':'Police & Justice','Social Protection, Labour & Youth':'Social, Labour & Youth','Tax, Banking & Insurance':'Tax & Banks','Land, Agriculture & Local Government':'Land & Local Govt','Communications, Media & Post':'Telecom, Media & Post'};
 const ICON={'Health & Medical':'i-hospital','Identity, Immigration, Registration & Elections':'i-clipboard-list','Education, Training & Scholarships':'i-graduation-cap','Water, Electricity & Energy':'i-lightbulb','Transport, Roads & Aviation':'i-bus','Police, Justice & Emergency':'i-scale','Social Protection, Labour & Youth':'i-users','Tax, Banking & Insurance':'i-hand-coins','Land, Agriculture & Local Government':'i-map','Communications, Media & Post':'i-radio-tower'};
 const SH=c=>SHORT[c]||c;
+const QUICK=[['Electricity Company of Ghana (ECG)','ECG'],['Driver and Vehicle Licensing Authority (DVLA)','DVLA'],['Ghana Police Service','Police'],['Regional / District Hospital (Ghana Health Service)','District Hospital'],['Passport Office','Passport Office'],['Ghana Water Limited','Ghana Water']];
 
 /* institution picker: search, or tap a category then an institution */
-function mkPicker(root,onPick){let cat=null,q='';
+function mkPicker(root,onPick,quick){let cat=null,q='';
 root.innerHTML='<input class="srch" type="search" placeholder="Search: ECG, DVLA, Korle Bu…" autocomplete="off" enterkeyhint="search" aria-label="Search institutions"><div class="pk-body"></div>';
 const inp=root.firstChild,body=root.lastChild;
 const row=n=>{const f=D.fixed[n];return '<button type="button" class="pk-row" data-n="'+esc(n)+'"><span>'+esc(n)+'</span>'+(f?'<small>'+esc(f)+'</small>':'')+'</button>'};
@@ -514,9 +516,10 @@ function render(){const cats=D.categories,keys=Object.keys(cats);
  if(!keys.length){body.innerHTML='<p class="pk-none">Could not load the list. Please refresh.</p>';return}
  if(q){const m=[];keys.forEach(c=>cats[c].forEach(n=>{if(n.toLowerCase().includes(q))m.push(n)}));body.innerHTML=m.length?'<div class="pk-list">'+m.map(row).join('')+'</div>':'<p class="pk-none">No match. Try another word.</p>';return}
  if(cat&&cats[cat]){body.innerHTML='<button type="button" class="pk-back">‹ All categories</button><div class="pk-h">'+esc(SH(cat))+'</div><div class="pk-list">'+cats[cat].map(row).join('')+'</div>';return}
- body.innerHTML='<div class="tiles">'+keys.map(c=>'<button type="button" class="tile" data-c="'+esc(c)+'"><svg class="ic"><use href="#'+(ICON[c]||'i-landmark')+'"/></svg><span>'+esc(SH(c))+'</span></button>').join('')+'</div>'}
+ const qk=(quick||[]).filter(x=>CAT[x[0]]);const qh=qk.length?'<div class="pk-h">Popular</div><div class="pk-quick">'+qk.map(x=>'<button type="button" class="pk-row" data-n="'+esc(x[0])+'">'+esc(x[1])+'</button>').join('')+'</div><div class="pk-h">Browse by category</div>':'';
+ body.innerHTML=qh+'<div class="tiles">'+keys.map(c=>'<button type="button" class="tile" data-c="'+esc(c)+'"><svg class="ic"><use href="#'+(ICON[c]||'i-landmark')+'"/></svg><span>'+esc(SH(c))+'</span></button>').join('')+'</div>'}
 inp.addEventListener('input',()=>{q=inp.value.trim().toLowerCase();render()});
-root.addEventListener('click',e=>{const r=e.target.closest('.pk-row');if(r){onPick(r.dataset.n);return}const t=e.target.closest('.tile');if(t){cat=t.dataset.c;render();return}if(e.target.closest('.pk-back')){cat=null;render()}});
+root.addEventListener('click',e=>{const r=e.target.closest('.pk-row');if(r){if(r.closest('.pk-quick')&&typeof track==='function')track('QuickPick');onPick(r.dataset.n);return}const t=e.target.closest('.tile');if(t){cat=t.dataset.c;render();return}if(e.target.closest('.pk-back')){cat=null;render()}});
 return{reset(){cat=null;q='';inp.value='';render()},search(v){inp.value=v;q=v.trim().toLowerCase();render()}}}
 
 /* region: fixed for single-location institutions, otherwise remembered */
@@ -601,15 +604,15 @@ async function load(){try{const d=await(await fetch('/api/stats')).json(),rk=d.i
  ['lb-total','rp-total'].forEach(i=>$(i).textContent=d.total);$('rp-avg').textContent=avg;['lb-inst','rp-inst'].forEach(i=>$(i).textContent=d.institutions.length);['lb-comp','rp-comp'].forEach(i=>$(i).textContent=d.complaints);
  $('home-rankings').innerHTML=rk.length?rk.slice(0,5).map((x,i)=>'<div class="sr"><span class="sr-n">'+(i+1)+'</span><span class="sr-t">'+esc(x.name)+'</span><b style="color:'+TC[x.tier]+'">'+x.score+'</b></div>').join(''):'<div class="note">No institution has reached '+d.min+' ratings yet. Be among the first to rate.</div>';
  LAST={rk,co,min:d.min};renderRank();document.body.classList.toggle('pilot',d.total<SHOW_MIN);
- const dl=$('dl-csv');dl.classList.toggle('off',!rk.length);$('dl-csv-sub').textContent=rk.length?rk.length+' ranked institutions, updated live':'Opens when the first institutions are ranked'}catch{}}
+ const dl=$('dl-csv');dl.classList.toggle('off',!rk.length);$('dl-csv-sub').textContent=rk.length?rk.length+' ranked institutions, updated live':'Opens when the first institutions are ranked'}catch(_x){}}
 
 /* start */
-(async()=>{try{const d=await(await fetch('/api/institutions')).json();D={...D,...d};D.fixed=d.fixed||{};GEN=new Set(d.generic||[]);for(const[c,l]of Object.entries(d.categories))l.forEach(n=>CAT[n]=c)}catch{}
+(async()=>{try{const d=await(await fetch('/api/institutions')).json();D={...D,...d};D.fixed=d.fixed||{};GEN=new Set(d.generic||[]);for(const[c,l]of Object.entries(d.categories))l.forEach(n=>CAT[n]=c)}catch(_x){}
  $('sc-chips').innerHTML=Object.keys(D.categories).map(c=>'<span class="chip">'+esc(SH(c))+'<small>Coming 2027</small></span>').join('');
- PK=mkPicker($('pk-rate'),pick);CPK=mkPicker($('pk-cp'),cpPick);PK.reset();CPK.reset();refresh2();refresh3();load();setInterval(load,30000);
+ PK=mkPicker($('pk-rate'),pick,QUICK);CPK=mkPicker($('pk-cp'),cpPick);PK.reset();CPK.reset();refresh2();refresh3();load();setInterval(load,30000);
  /* direct link: gpssi.org/?i=ECG opens that institution; several matches show a short list */
  const dq=(new URLSearchParams(location.search).get('i')||'').trim().toLowerCase();
- if(dq){const all=Object.values(D.categories).flat(),m=all.filter(n=>n.toLowerCase()===dq),p=m.length?m:all.filter(n=>n.toLowerCase().includes(dq));
+ if(dq){const all=[].concat.apply([],Object.values(D.categories)),m=all.filter(n=>n.toLowerCase()===dq),p=m.length?m:all.filter(n=>n.toLowerCase().includes(dq));
   if(p.length===1)pick(p[0]);else if(p.length)PK.search(dq);
   setTimeout(()=>$('rate-card').scrollIntoView({block:'start'}),150)}})();
 </script>
